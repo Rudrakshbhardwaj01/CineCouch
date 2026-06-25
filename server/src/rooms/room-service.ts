@@ -47,12 +47,14 @@ function generateAvatarSeed(displayName: string): string {
 export class RoomService {
   constructor(private readonly store: RoomStore) {}
 
-  createRoom(): Room {
+  createRoom(): { room: Room; creatorToken: string } {
     const now = Date.now();
     const roomId = roomIdAlphabet();
+    const creatorToken = nanoid(32);
     const room = createEmptyRoom(roomId, now);
+    room.creatorToken = creatorToken;
     this.store.set(room);
-    return room;
+    return { room, creatorToken };
   }
 
   getRoom(roomId: string): Room | undefined {
@@ -73,7 +75,8 @@ export class RoomService {
     roomId: string,
     displayName: string,
     socketId: string,
-    sessionToken?: string
+    sessionToken?: string,
+    creatorToken?: string
   ): { room: PublicRoom; participant: Participant; sessionToken: string } | RoomError {
     const room = this.store.get(roomId);
     if (!room) {
@@ -110,7 +113,11 @@ export class RoomService {
 
     const participantId = nanoid(16);
     const token = nanoid(32);
-    const isFirst = countConnectedParticipants(room) === 0;
+
+    const canClaimHost =
+      !!creatorToken &&
+      room.creatorToken === creatorToken &&
+      room.hostParticipantId === null;
 
     const participant: Participant = {
       participantId,
@@ -118,7 +125,7 @@ export class RoomService {
       displayName: sanitizedName,
       avatarSeed: generateAvatarSeed(sanitizedName),
       joinedAt: now,
-      isHost: isFirst,
+      isHost: canClaimHost,
       socketId,
       lastSeenAt: now,
       connected: true,
@@ -126,8 +133,9 @@ export class RoomService {
 
     room.participants.push(participant);
 
-    if (isFirst) {
+    if (canClaimHost) {
       room.hostParticipantId = participantId;
+      room.creatorToken = null;
     }
 
     markRoomActive(room, now);

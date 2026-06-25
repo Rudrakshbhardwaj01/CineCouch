@@ -14,6 +14,8 @@ import type { PublicRoom, RoomError } from "@cinecouch/shared";
 import { fetchRoom } from "@/lib/api/rooms";
 import {
   clearRoomSession,
+  clearRoomCreatorToken,
+  getRoomCreatorToken,
   getRoomSession,
   setRoomSession,
 } from "@/lib/room/session";
@@ -45,6 +47,7 @@ type RoomContextValue = {
   connectionState: ConnectionState;
   reactions: FloatingReaction[];
   join: (displayName: string) => Promise<void>;
+  isRoomCreator: boolean;
   leaveRoom: () => void;
   setVideo: (url: string) => Promise<void>;
   play: (positionSeconds: number) => void;
@@ -73,6 +76,7 @@ export function RoomProvider({ roomId, children }: RoomProviderProps) {
   const [roomError, setRoomError] = useState<RoomError | null>(null);
   const [connectionState, setConnectionState] = useState<ConnectionState>("disconnected");
   const [reactions, setReactions] = useState<FloatingReaction[]>([]);
+  const [isRoomCreator, setIsRoomCreator] = useState(false);
   const sessionTokenRef = useRef<string | null>(null);
   const participantIdRef = useRef<string | null>(null);
 
@@ -107,6 +111,8 @@ export function RoomProvider({ roomId, children }: RoomProviderProps) {
           sessionTokenRef.current = session.sessionToken;
           setParticipantId(session.participantId);
         }
+
+        setIsRoomCreator(!!getRoomCreatorToken(roomId));
       } catch {
         if (mounted) setError("Failed to load room");
       } finally {
@@ -283,6 +289,7 @@ export function RoomProvider({ roomId, children }: RoomProviderProps) {
       setRoomError(null);
 
       const session = getRoomSession(roomId);
+      const creatorToken = getRoomCreatorToken(roomId) ?? undefined;
 
       return new Promise<void>((resolve, reject) => {
         socket.emit(
@@ -291,6 +298,7 @@ export function RoomProvider({ roomId, children }: RoomProviderProps) {
             roomId,
             displayName,
             sessionToken: session?.sessionToken,
+            creatorToken,
           },
           (response: {
             ok: boolean;
@@ -318,6 +326,8 @@ export function RoomProvider({ roomId, children }: RoomProviderProps) {
             setParticipantId(response.participantId);
             setRoom(response.room);
             setJoined(true);
+            clearRoomCreatorToken(roomId);
+            setIsRoomCreator(false);
             toast("YOU JOINED THE ROOM", "success");
             resolve();
           }
@@ -330,6 +340,7 @@ export function RoomProvider({ roomId, children }: RoomProviderProps) {
   const leaveRoom = useCallback(() => {
     if (joined) socket.emit("room:leave", { roomId });
     clearRoomSession(roomId);
+    clearRoomCreatorToken(roomId);
     disconnectSocket();
     router.push("/");
   }, [joined, roomId, router, socket]);
@@ -407,6 +418,7 @@ export function RoomProvider({ roomId, children }: RoomProviderProps) {
       roomError,
       connectionState: socket.connected ? getConnectionState(socket) : connectionState,
       reactions,
+      isRoomCreator,
       join,
       leaveRoom,
       setVideo,
@@ -427,6 +439,7 @@ export function RoomProvider({ roomId, children }: RoomProviderProps) {
       roomError,
       connectionState,
       reactions,
+      isRoomCreator,
       socket,
       join,
       leaveRoom,

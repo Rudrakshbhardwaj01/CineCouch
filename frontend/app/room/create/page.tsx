@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { createRoom } from "@/lib/api/rooms";
+import { setRoomCreatorToken } from "@/lib/room/session";
 import { RoomLoader } from "@/components/ui/room-loader";
 
 export default function CreateRoomPage() {
@@ -12,8 +13,10 @@ export default function CreateRoomPage() {
     let cancelled = false;
 
     createRoom()
-      .then(({ roomId }) => {
-        if (!cancelled) router.replace(`/room/${roomId}`);
+      .then(({ roomId, creatorToken }) => {
+        if (cancelled) return;
+        setRoomCreatorToken(roomId, creatorToken);
+        router.replace(`/room/${roomId}`);
       })
       .catch(() => {
         if (!cancelled) router.replace("/?error=server");
@@ -26,8 +29,8 @@ export default function CreateRoomPage() {
 
   return (
     <RoomLoader
-      label="OPENING ROOM"
-      steps={["CREATING ROOM", "SETTING UP SYNC", "ALMOST THERE"]}
+      label="CREATING ROOM"
+      steps={["ALLOCATING ROOM", "SETTING UP SYNC", "ALMOST THERE"]}
     />
   );
 }

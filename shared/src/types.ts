@@ -34,6 +34,8 @@ export type Room = {
   lastActiveAt: number;
   emptySince: number | null;
   hostParticipantId: string | null;
+  /** One-time token issued at room creation; consumed when the creator claims host. */
+  creatorToken: string | null;
   participants: Participant[];
   chatMessages: ChatMessage[];
   playback: PlaybackState;

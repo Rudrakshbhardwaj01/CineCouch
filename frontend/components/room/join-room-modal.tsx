@@ -13,9 +13,16 @@ type JoinRoomModalProps = {
   onJoin: (displayName: string) => Promise<void>;
   error?: string | null;
   loading?: boolean;
+  mode?: "create" | "join";
 };
 
-export function JoinRoomModal({ open, onJoin, error, loading }: JoinRoomModalProps) {
+export function JoinRoomModal({
+  open,
+  onJoin,
+  error,
+  loading,
+  mode = "join",
+}: JoinRoomModalProps) {
   const [name, setName] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -31,8 +38,12 @@ export function JoinRoomModal({ open, onJoin, error, loading }: JoinRoomModalPro
       <div className="p-8">
         <div className="mb-8 border-b-2 border-white/15 pb-8 text-center">
           <Logo size="sm" className="mx-auto mb-6 justify-center" />
-          <h2 className="font-brutal text-4xl">JOIN</h2>
-          <p className="mt-4 font-brutal text-sm text-muted">NAME FOR THIS ROOM ONLY</p>
+          <h2 className="font-brutal text-4xl">{mode === "create" ? "ENTER ROOM" : "JOIN ROOM"}</h2>
+          <p className="mt-4 font-brutal text-sm text-muted">
+            {mode === "create"
+              ? "YOU CREATED THIS ROOM — ENTER YOUR NAME TO START"
+              : "ENTER YOUR NAME TO JOIN THIS ROOM"}
+          </p>
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col items-center gap-5">
@@ -67,7 +78,7 @@ export function JoinRoomModal({ open, onJoin, error, loading }: JoinRoomModalPro
           )}
 
           <Button type="submit" className="w-full" size="lg" disabled={!name.trim() || loading}>
-            {loading ? "..." : "ENTER ROOM"}
+            {loading ? "..." : mode === "create" ? "START ROOM" : "JOIN ROOM"}
           </Button>
         </form>
       </div>

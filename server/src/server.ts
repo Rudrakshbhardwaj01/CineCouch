@@ -48,8 +48,8 @@ app.get("/health", (_req: Request, res: Response) => {
 });
 
 app.post("/api/rooms", createRoomLimiter, (_req: Request, res: Response) => {
-  const room = roomService.createRoom();
-  res.status(201).json({ roomId: room.roomId });
+  const { room, creatorToken } = roomService.createRoom();
+  res.status(201).json({ roomId: room.roomId, creatorToken });
 });
 
 app.get("/api/rooms/:roomId", (req: Request<{ roomId: string }>, res: Response) => {

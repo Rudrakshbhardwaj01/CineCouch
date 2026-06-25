@@ -12,17 +12,40 @@ describe("RoomService", () => {
     service = new RoomService(new InMemoryRoomStore());
   });
 
-  it("creates a room with secure id", () => {
-    const room = service.createRoom();
+  it("creates a room with secure id and creator token", () => {
+    const { room, creatorToken } = service.createRoom();
     expect(room.roomId).toHaveLength(12);
     expect(room.participants).toHaveLength(0);
+    expect(creatorToken).toHaveLength(32);
+    expect(room.creatorToken).toBe(creatorToken);
+  });
+
+  it("makes only the room creator host when they join with creator token", () => {
+    const { room, creatorToken } = service.createRoom();
+
+    const creator = service.joinRoom(room.roomId, "Alice", "socket-1", undefined, creatorToken);
+    if ("code" in creator) throw new Error(creator.message);
+    expect(creator.participant.isHost).toBe(true);
+
+    const joiner = service.joinRoom(room.roomId, "Bob", "socket-2");
+    if ("code" in joiner) throw new Error(joiner.message);
+    expect(joiner.participant.isHost).toBe(false);
+  });
+
+  it("does not make a link visitor host even if they join first", () => {
+    const { room } = service.createRoom();
+
+    const earlyJoiner = service.joinRoom(room.roomId, "Bob", "socket-1");
+    if ("code" in earlyJoiner) throw new Error(earlyJoiner.message);
+    expect(earlyJoiner.participant.isHost).toBe(false);
   });
 
   it("joins up to max participants", () => {
-    const room = service.createRoom();
-    for (let i = 0; i < 4; i++) {
+    const { room, creatorToken } = service.createRoom();
+    service.joinRoom(room.roomId, "Host", "socket-0", undefined, creatorToken);
+
+    for (let i = 1; i < 4; i++) {
       const result = service.joinRoom(room.roomId, `User${i}`, `socket-${i}`);
-      expect("room" in result || !("code" in result)).toBe(true);
       if ("code" in result) throw new Error(result.message);
     }
 
@@ -31,8 +54,8 @@ describe("RoomService", () => {
   });
 
   it("reconnects with session token", () => {
-    const room = service.createRoom();
-    const joined = service.joinRoom(room.roomId, "Alice", "socket-1");
+    const { room, creatorToken } = service.createRoom();
+    const joined = service.joinRoom(room.roomId, "Alice", "socket-1", undefined, creatorToken);
     if ("code" in joined) throw new Error(joined.message);
 
     const reconnected = service.reconnectRoom(
@@ -44,6 +67,7 @@ describe("RoomService", () => {
 
     expect(reconnected.participant.participantId).toBe(joined.participant.participantId);
     expect(reconnected.participant.socketId).toBe("socket-2");
+    expect(reconnected.participant.isHost).toBe(true);
   });
 });
 

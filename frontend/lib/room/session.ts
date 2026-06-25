@@ -1,4 +1,5 @@
 const SESSION_PREFIX = "cinecouch:session:";
+const CREATOR_PREFIX = "cinecouch:creator:";
 
 export type RoomSession = {
   sessionToken: string;
@@ -25,4 +26,20 @@ export function setRoomSession(roomId: string, session: RoomSession): void {
 export function clearRoomSession(roomId: string): void {
   if (typeof window === "undefined") return;
   sessionStorage.removeItem(`${SESSION_PREFIX}${roomId}`);
+}
+
+/** Stored when the user creates a room; used once to claim initial host on first join. */
+export function getRoomCreatorToken(roomId: string): string | null {
+  if (typeof window === "undefined") return null;
+  return sessionStorage.getItem(`${CREATOR_PREFIX}${roomId}`);
+}
+
+export function setRoomCreatorToken(roomId: string, creatorToken: string): void {
+  if (typeof window === "undefined") return;
+  sessionStorage.setItem(`${CREATOR_PREFIX}${roomId}`, creatorToken);
+}
+
+export function clearRoomCreatorToken(roomId: string): void {
+  if (typeof window === "undefined") return;
+  sessionStorage.removeItem(`${CREATOR_PREFIX}${roomId}`);
 }

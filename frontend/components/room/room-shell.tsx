@@ -20,7 +20,7 @@ import { RoomLoader } from "@/components/ui/room-loader";
 import Link from "next/link";
 
 export function RoomShell() {
-  const { loading, joined, joining, join, roomError, error, roomId } = useRoom();
+  const { loading, joined, joining, join, roomError, error, roomId, isRoomCreator } = useRoom();
   const { toast } = useToast();
   const [shareOpen, setShareOpen] = useState(false);
   const [mobileTab, setMobileTab] = useState<MobileTab>("video");
@@ -62,10 +62,38 @@ export function RoomShell() {
       <div className="flex min-h-screen items-center justify-center p-6">
         <div className="panel-brutal max-w-sm p-8 text-center">
           <Logo size="md" className="mx-auto mb-6 justify-center" />
-          <h1 className="font-brutal text-4xl">GONE</h1>
+          <h1 className="font-brutal text-4xl">
+            {roomError.code === "ROOM_EXPIRED" ? "EXPIRED" : "NOT FOUND"}
+          </h1>
           <p className="mt-4 font-mono text-sm font-medium text-muted">{roomError.message}</p>
-          <Link href="/room/create" className="mt-8 inline-block">
-            <Button size="md">NEW ROOM</Button>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+            <Link href="/room/create">
+              <Button size="md">CREATE ROOM</Button>
+            </Link>
+            <Link href="/">
+              <Button size="md" variant="secondary">
+                HOME
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (roomError?.code === "ROOM_FULL" && !joined) {
+    return (
+      <div className="flex min-h-screen items-center justify-center p-6">
+        <div className="panel-brutal max-w-sm p-8 text-center">
+          <Logo size="md" className="mx-auto mb-6 justify-center" />
+          <h1 className="font-brutal text-4xl">FULL</h1>
+          <p className="mt-4 font-mono text-sm font-medium text-muted">
+            This room already has 4 participants.
+          </p>
+          <Link href="/" className="mt-8 inline-block">
+            <Button size="md" variant="secondary">
+              BACK HOME
+            </Button>
           </Link>
         </div>
       </div>
@@ -132,10 +160,11 @@ export function RoomShell() {
       )}
 
       <JoinRoomModal
-        open={!joined}
+        open={!joined && roomError?.code !== "ROOM_FULL"}
         onJoin={join}
         error={roomError?.message ?? error}
         loading={joining}
+        mode={isRoomCreator ? "create" : "join"}
       />
 
       <ShareModal open={shareOpen} onClose={() => setShareOpen(false)} />

@@ -1,7 +1,12 @@
 import { API_URL } from "../config";
 import type { PublicRoom } from "@cinecouch/shared";
 
-export async function createRoom(): Promise<{ roomId: string }> {
+export type CreateRoomResponse = {
+  roomId: string;
+  creatorToken: string;
+};
+
+export async function createRoom(): Promise<CreateRoomResponse> {
   const res = await fetch(`${API_URL}/api/rooms`, { method: "POST" });
   if (!res.ok) {
     throw new Error("Failed to create room");

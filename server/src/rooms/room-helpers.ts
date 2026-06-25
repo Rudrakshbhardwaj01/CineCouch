@@ -8,6 +8,7 @@ export function createEmptyRoom(roomId: string, now: number = Date.now()): Room 
     lastActiveAt: now,
     emptySince: null,
     hostParticipantId: null,
+    creatorToken: null,
     participants: [],
     chatMessages: [],
     playback: {

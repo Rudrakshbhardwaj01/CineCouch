@@ -45,7 +45,8 @@ export function registerSocketHandlers(io: Server, roomService: RoomService): vo
           parsed.roomId,
           parsed.displayName,
           socket.id,
-          parsed.sessionToken
+          parsed.sessionToken,
+          parsed.creatorToken
         );
 
         if ("code" in result) {
