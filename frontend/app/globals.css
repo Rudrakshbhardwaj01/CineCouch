@@ -1,0 +1,368 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0c0c0e;
+  --color-surface: rgba(255, 255, 255, 0.04);
+  --color-surface-elevated: rgba(255, 255, 255, 0.07);
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-subtle: rgba(255, 255, 255, 0.05);
+  --color-muted: #8e8e93;
+  --color-muted-faint: #5c5c62;
+  --color-foreground: #f2f2f4;
+  --color-foreground-dim: rgba(242, 242, 244, 0.75);
+  --color-accent: #e8e8ec;
+  --color-accent-hover: #ffffff;
+  --color-danger: #c48888;
+  --color-success: #8a9e8a;
+  --font-brutal: "Archivo Black", "Arial Black", Impact, sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* ── Brutalist type ── */
+.font-brutal {
+  font-family: var(--font-brutal);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ── Glass surfaces ── */
+.glass {
+  background: rgba(12, 12, 14, 0.45);
+  backdrop-filter: blur(28px) saturate(120%);
+  -webkit-backdrop-filter: blur(28px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-light {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-panel {
+  background: rgba(8, 8, 10, 0.55);
+  backdrop-filter: blur(40px) saturate(110%);
+  -webkit-backdrop-filter: blur(40px) saturate(110%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* ── Animations ── */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mist-drift {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s ease-out both;
+}
+
+.animate-mist {
+  animation: mist-drift 8s ease-in-out infinite;
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-120px);
+  }
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 0;
+}
+
+/* ── Dialog backdrop ── */
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+}
+
+/* ── Divider ── */
+.divider {
+  height: 2px;
+  background: #fff;
+}
+
+/* ── Brutalist panels & type blocks ── */
+.panel-brutal {
+  background: rgba(0, 0, 0, 0.72);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 4px 4px 0 rgba(255, 255, 255, 0.06);
+}
+
+.panel-brutal-inset {
+  background: rgba(255, 255, 255, 0.03);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.subhead-brutal {
+  font-family: var(--font-brutal);
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.tag-brutal {
+  display: inline-block;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.5);
+  padding: 0.35rem 0.65rem;
+  font-family: var(--font-brutal);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(400%);
+  }
+}
+
+.animate-scan-line {
+  animation: scan-line 1.8s linear infinite;
+}
+
+/* ── Landing / hero ── */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.hero-glass {
+  background: rgba(8, 8, 10, 0.42);
+  backdrop-filter: blur(24px) saturate(105%);
+  -webkit-backdrop-filter: blur(24px) saturate(105%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 24px 48px rgba(0, 0, 0, 0.28);
+}
+
+.hero-tag {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(242, 242, 244, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.28);
+  padding: 0.4rem 0.75rem;
+}
+
+.hero-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: linear-gradient(180deg, #ece8e3 0%, #ddd8d2 100%);
+  color: #0a0a0a;
+  padding: 1.05rem 2.25rem 1.05rem 2rem;
+  font-family: var(--font-brutal);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.65) inset,
+    0 12px 40px rgba(0, 0, 0, 0.35);
+}
+
+.hero-cta::after {
+  content: "→";
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  opacity: 0.45;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.hero-cta:hover {
+  background: linear-gradient(180deg, #f6f3ef 0%, #e8e4df 100%);
+  border-color: rgba(255, 255, 255, 0.85);
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.75) inset,
+    0 18px 48px rgba(0, 0, 0, 0.4);
+}
+
+.hero-cta:hover::after {
+  transform: translateX(3px);
+  opacity: 0.7;
+}
+
+.hero-cta:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 3px;
+}
+
+.hero-cta:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.hero-rule {
+  width: 3.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.15));
+}
+
+.hero-privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  max-width: 28rem;
+  padding-top: 0.15rem;
+}
+
+.hero-privacy-mark {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  width: 1px;
+  height: 2.25rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.08));
+}
+
+/* ── Room / player stage ── */
+.player-stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #040405;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.player-stage::before,
+.player-stage::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 1.25rem;
+  height: 1.25rem;
+  pointer-events: none;
+  border-color: rgba(255, 255, 255, 0.22);
+  border-style: solid;
+}
+
+.player-stage::before {
+  top: 0.85rem;
+  left: 0.85rem;
+  border-width: 1px 0 0 1px;
+}
+
+.player-stage::after {
+  bottom: 0.85rem;
+  right: 0.85rem;
+  border-width: 0 1px 1px 0;
+}
+
+.player-empty {
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 80% 70% at 70% 35%, rgba(255, 255, 255, 0.04) 0%, transparent 55%),
+    radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, 0.65) 100%),
+    linear-gradient(180deg, #08080a 0%, #030304 100%);
+}
+
+.player-empty-rule {
+  width: 2.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.55), transparent);
+}
