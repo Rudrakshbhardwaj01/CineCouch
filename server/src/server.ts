@@ -1,5 +1,5 @@
 import cors from "cors";
-import express from "express";
+import express, { type Request, type Response } from "express";
 import rateLimit from "express-rate-limit";
 import helmet from "helmet";
 import { createServer } from "http";
@@ -43,16 +43,16 @@ const createRoomLimiter = rateLimit({
   message: { error: "Too many rooms created. Please try again shortly." },
 });
 
-app.get("/health", (_req, res) => {
+app.get("/health", (_req: Request, res: Response) => {
   res.json({ ok: true, rooms: roomStore.size() });
 });
 
-app.post("/api/rooms", createRoomLimiter, (_req, res) => {
+app.post("/api/rooms", createRoomLimiter, (_req: Request, res: Response) => {
   const room = roomService.createRoom();
   res.status(201).json({ roomId: room.roomId });
 });
 
-app.get("/api/rooms/:roomId", (req, res) => {
+app.get("/api/rooms/:roomId", (req: Request<{ roomId: string }>, res: Response) => {
   const parsed = roomIdSchema.safeParse(req.params.roomId);
   if (!parsed.success) {
     res.status(400).json({ error: "Invalid room ID", code: "INVALID_ROOM_ID" });
