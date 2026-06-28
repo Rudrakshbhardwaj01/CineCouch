@@ -9,6 +9,7 @@ import { useToast } from "@/lib/toast-context";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NowPlayingBar } from "./now-playing-bar";
+import { VideoDock } from "./video-dock";
 
 type YouTubePlayerPanelProps = {
   theater?: boolean;
@@ -162,6 +163,8 @@ export function YouTubePlayerPanel({ theater = false }: YouTubePlayerPanelProps)
             {playerError && <span className="text-danger">{playerError}</span>}
           </div>
         )}
+
+        <VideoDock />
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import { RoomProvider } from "@/lib/room/room-context";
+import { WebRTCProvider } from "@/lib/webrtc/webrtc-context";
 import { RoomShell } from "@/components/room/room-shell";
 
 type RoomPageProps = {
@@ -10,7 +11,9 @@ export default async function RoomPage({ params }: RoomPageProps) {
 
   return (
     <RoomProvider roomId={roomId}>
-      <RoomShell />
+      <WebRTCProvider>
+        <RoomShell />
+      </WebRTCProvider>
     </RoomProvider>
   );
 }

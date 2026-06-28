@@ -22,13 +22,13 @@ export const displayNameSchema = z
 export const joinRoomSchema = z.object({
   roomId: roomIdSchema,
   displayName: displayNameSchema,
-  sessionToken: z.string().optional(),
-  creatorToken: z.string().min(1).optional(),
+  sessionToken: z.string().min(1).max(64).optional(),
+  creatorToken: z.string().min(1).max(64).optional(),
 });
 
 export const reconnectRoomSchema = z.object({
   roomId: roomIdSchema,
-  sessionToken: z.string().min(1),
+  sessionToken: z.string().min(1).max(64),
 });
 
 export const setVideoSchema = z.object({
