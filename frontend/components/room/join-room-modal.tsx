@@ -70,7 +70,7 @@ export function JoinRoomModal({
           {error && (
             <p
               id="join-error"
-              className="w-full border-2 border-danger/40 bg-danger/10 px-3 py-2 font-mono text-xs font-bold text-danger"
+              className="w-full border-2 border-muted/40 bg-muted/10 px-3 py-2 font-mono text-xs font-bold text-muted"
               role="alert"
             >
               {error}

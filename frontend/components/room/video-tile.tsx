@@ -21,9 +21,9 @@ type VideoTileProps = {
 const connectionColors: Record<PeerConnectionState, string> = {
   new: "bg-muted-faint",
   connecting: "bg-muted animate-pulse-dot",
-  connected: "bg-success",
+  connected: "bg-foreground",
   disconnected: "bg-muted",
-  failed: "bg-danger",
+  failed: "bg-muted",
   closed: "bg-muted-faint",
 };
 
@@ -112,7 +112,7 @@ export function VideoTile({
 
         <div className="absolute right-2 top-2 flex gap-1">
           {micMuted && (
-            <span className="label border border-white/20 bg-black/70 px-1.5 py-0.5 text-danger">
+            <span className="label border border-white/20 bg-black/70 px-1.5 py-0.5 text-muted">
               MUTED
             </span>
           )}

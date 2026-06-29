@@ -21,7 +21,7 @@ export function WebcamControls() {
   return (
     <div className="flex flex-col gap-2 border-t border-white/10 pt-3">
       {mediaError && (
-        <p className="border border-danger/30 bg-danger/10 px-2 py-1.5 font-mono text-[10px] font-semibold text-danger">
+        <p className="border border-muted/30 bg-muted/10 px-2 py-1.5 font-mono text-[10px] font-semibold text-muted">
           {mediaError.message}
         </p>
       )}

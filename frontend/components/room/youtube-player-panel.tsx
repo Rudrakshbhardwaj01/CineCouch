@@ -139,7 +139,7 @@ export function YouTubePlayerPanel({ theater = false }: YouTubePlayerPanelProps)
           </div>
         </form>
         {urlError && (
-          <p className="border border-danger/30 bg-danger/10 px-3 py-2 font-mono text-[11px] font-semibold text-danger">
+          <p className="border border-muted/30 bg-muted/10 px-3 py-2 font-mono text-[11px] font-semibold text-muted">
             {urlError}
           </p>
         )}
@@ -157,10 +157,10 @@ export function YouTubePlayerPanel({ theater = false }: YouTubePlayerPanelProps)
             <span className="text-muted">
               {ready ? "READY" : "LOADING"}
               {ready && playback?.status === "playing" && (
-                <span className="ml-2 text-success">· SYNCED</span>
+                <span className="ml-2 text-foreground">· SYNCED</span>
               )}
             </span>
-            {playerError && <span className="text-danger">{playerError}</span>}
+            {playerError && <span className="text-muted">{playerError}</span>}
           </div>
         )}
 

@@ -38,7 +38,7 @@ export function ParticipantList() {
               </div>
             </div>
             <span
-              className={`h-2.5 w-2.5 shrink-0 border border-white/20 ${p.connected ? "bg-success" : "bg-muted-faint animate-pulse-dot"}`}
+              className={`h-2.5 w-2.5 shrink-0 border border-white/20 ${p.connected ? "bg-foreground" : "bg-muted-faint animate-pulse-dot"}`}
               aria-label={p.connected ? "Online" : "Reconnecting"}
             />
           </li>

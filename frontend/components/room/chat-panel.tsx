@@ -144,7 +144,7 @@ export const ChatPanel = forwardRef<ChatPanelHandle, ChatPanelProps>(function Ch
             SEND
           </Button>
         </div>
-        {error && <p className="mt-2 font-mono text-xs font-bold text-danger">{error}</p>}
+        {error && <p className="mt-2 font-mono text-xs font-bold text-muted">{error}</p>}
       </form>
     </div>
   );

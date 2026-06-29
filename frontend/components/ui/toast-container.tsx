@@ -19,7 +19,7 @@ export function ToastContainer() {
             t.type === "success"
               ? "border-white bg-white text-black"
               : t.type === "error"
-                ? "border-danger bg-danger/20 text-danger"
+                ? "border-muted bg-muted/20 text-muted"
                 : "glass-panel border-white/20 text-foreground"
           }`}
         >

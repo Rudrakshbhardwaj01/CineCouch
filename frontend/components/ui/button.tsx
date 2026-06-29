@@ -13,7 +13,7 @@ const variants = {
     "glass-light text-foreground border-2 border-white/20 hover:border-white/40 hover:bg-white/[0.08]",
   ghost: "text-muted hover:text-foreground hover:bg-white/[0.05] border-2 border-transparent",
   danger:
-    "text-danger border-2 border-danger/40 bg-danger/10 hover:bg-danger/20",
+    "text-muted border-2 border-muted/40 bg-muted/10 hover:bg-muted/20",
 };
 
 const sizes = {

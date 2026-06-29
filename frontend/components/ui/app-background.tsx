@@ -27,8 +27,6 @@ export function AppBackground({ children }: AppBackgroundProps) {
         <div className="absolute inset-0 bg-gradient-to-b from-[#08080a]/40 via-transparent to-[#060608]/90" />
         {/* Vignette */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_42%,rgba(0,0,0,0.62)_100%)]" />
-        {/* Warm undertone — barely there */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_40%_at_20%_80%,rgba(180,160,140,0.04)_0%,transparent_70%)]" />
         {/* Film grain */}
         <div className="film-grain absolute inset-0 opacity-[0.35]" aria-hidden />
       </div>

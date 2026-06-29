@@ -37,7 +37,7 @@ export function NowPlayingBar() {
   return (
     <div className="panel-brutal flex items-stretch overflow-hidden">
       <div
-        className={`flex w-2 shrink-0 ${playing ? "bg-success" : "bg-muted-faint"}`}
+        className={`flex w-2 shrink-0 ${playing ? "bg-foreground" : "bg-muted-faint"}`}
         aria-hidden
       />
       <div className="flex min-w-0 flex-1 items-center justify-between gap-4 px-4 py-3 sm:px-5">
@@ -51,7 +51,7 @@ export function NowPlayingBar() {
           )}
         </div>
         <span
-          className={`tag-brutal shrink-0 ${playing ? "border-success/40 text-success" : "text-muted"}`}
+          className={`tag-brutal shrink-0 ${playing ? "border-foreground/40 text-foreground" : "text-muted"}`}
         >
           {playing ? "● LIVE" : "■ PAUSED"}
         </span>

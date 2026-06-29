@@ -35,10 +35,10 @@ export function RoomHeader({
   }[connectionState];
 
   const connectionColor = {
-    connected: "bg-success",
+    connected: "bg-foreground",
     connecting: "bg-muted animate-pulse-dot",
     reconnecting: "bg-muted animate-pulse-dot",
-    disconnected: "bg-danger",
+    disconnected: "bg-muted",
   }[connectionState];
 
   return (

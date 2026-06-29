@@ -15,7 +15,7 @@ export function ConnectionBanner() {
 
   const style =
     connectionState === "disconnected"
-      ? "bg-danger/20 border-danger text-danger"
+      ? "bg-muted/20 border-muted text-muted"
       : "bg-black/80 border-white/30 text-foreground";
 
   return (
